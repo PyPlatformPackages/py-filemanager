@@ -1,0 +1,33 @@
+{
+  "originHash" : "dae26e9c87c6954f7787535cdfcde4acd1fa8bf4c3a85e6ed35cad00bbb3b29b",
+  "pins" : [
+    {
+      "identity" : "cpython",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/py-swift/CPython",
+      "state" : {
+        "revision" : "2d0771d8e50b980e882cf0194e0245e97729ad90",
+        "version" : "0.1.1"
+      }
+    },
+    {
+      "identity" : "pyswiftkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/py-swift/PySwiftKit",
+      "state" : {
+        "revision" : "27c254f03dc1f73cd68c0da02d76eb345ae91188",
+        "version" : "0.1.0"
+      }
+    },
+    {
+      "identity" : "swift-syntax",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swiftlang/swift-syntax.git",
+      "state" : {
+        "revision" : "79e4b74a295b6eb74a8b585e3a39d29e70c1dbd1",
+        "version" : "603.0.2"
+      }
+    }
+  ],
+  "version" : 3
+}

@@ -1,0 +1,18 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Swift / Xcode
+.build/
+.swiftpm/
+.DS_Store
+
+# Built by pyswiftkit-builder
+*.so

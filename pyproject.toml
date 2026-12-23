@@ -1,0 +1,58 @@
+[project]
+name = "py-filemanager"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "psychowasp", email = "psychowaspx@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = ["pyswiftkit"]   # installs libPySwiftKit.dylib into site-packages/pyswiftkit/
+
+[project.scripts]
+py-filemanager = "py_filemanager:main"
+
+[build-system]
+requires = ["pyswiftkit-builder"]
+build-backend = "pyswiftkit_builder"
+
+[tool.setuptools.package-data]
+"*" = ["*.so", "*.pyi", "py.typed"]
+
+
+[tool.uv]
+index-strategy = "unsafe-best-match"
+find-links = ["./wheelhouse"]
+
+[tool.uv.pip]
+find-links = ["./wheelhouse"]
+
+# [tool.uv.sources]
+# pyswiftkit_builder = { path = "../pyswiftkit-builder" }
+
+
+# ---------------------------------------------------------------------------
+# cibuildwheel
+# ---------------------------------------------------------------------------
+[tool.cibuildwheel]
+build = "cp313-*"
+skip  = ["*-manylinux*", "*-musllinux*", "*-win32", "*-win_amd64"]
+
+
+
+[tool.cibuildwheel.macos]
+# delocate can't resolve @rpath/libPySwiftKit.dylib (installed by the
+# pyswiftkit wheel at runtime) so we tell it to leave missing deps alone.
+repair-wheel-command = "delocate-wheel --ignore-missing-dependencies -w {dest_dir} {wheel}"
+
+
+
+[tool.cibuildwheel.environment]
+MACOSX_DEPLOYMENT_TARGET = "13.0"
+PIP_FIND_LINKS = "./wheelhouse"
+
+[tool.pyswiftkit]
+source-dir = "src/py_filemanager" # prefix for where swift .so will be built to
+products = [
+    "py_filemanager"
+]
