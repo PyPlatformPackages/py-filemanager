@@ -16,3 +16,6 @@ wheels/
 
 # Built by pyswiftkit-builder
 *.so
+
+# Local wheels for the build (pyswiftkit-builder)
+wheelhouse/

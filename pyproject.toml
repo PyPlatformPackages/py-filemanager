@@ -1,16 +1,15 @@
 [project]
 name = "py-filemanager"
 version = "0.1.0"
-description = "Add your description here"
+description = "macOS open and save panels (NSOpenPanel, NSSavePanel) for Python, built with PySwiftKit"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "psychowasp", email = "psychowaspx@gmail.com" }
 ]
 requires-python = ">=3.13"
 dependencies = ["pyswiftkit"]   # installs libPySwiftKit.dylib into site-packages/pyswiftkit/
-
-[project.scripts]
-py-filemanager = "py_filemanager:main"
 
 [build-system]
 requires = ["pyswiftkit-builder"]
