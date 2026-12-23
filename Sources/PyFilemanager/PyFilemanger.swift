@@ -17,7 +17,6 @@ final class FilePicker {
 
     @PyMethod()
     func pick_file(allowedTypes: [String], multiple: Bool, callback: PyPointer) throws {
-        nonisolated(unsafe) let py_callback = #PyCallable_V<String?>(callback, once: true)
         let panel = NSOpenPanel()
         panel.canChooseFiles = true
         panel.canChooseDirectories = false
@@ -25,10 +24,28 @@ final class FilePicker {
         panel.allowedContentTypes = allowedTypes.compactMap({.init($0)})
         NSApp.activate(ignoringOtherApps: true)
         
+        // The callback is held until the panel is closed and released there,
+        // also when the panel is cancelled and the callback is never called.
+        nonisolated(unsafe) let callback = callback.newRef
+
         // call modal async so we dont block the UI
-        DispatchQueue.main.async {
-            if panel.runModal() == .OK {
-                py_callback(panel.url?.path)
+        if multiple {
+            // multiple selection: the callback receives a list with every chosen path
+            nonisolated(unsafe) let py_callback = #PyCallable_V<[String]>(callback)
+            DispatchQueue.main.async {
+                if panel.runModal() == .OK {
+                    py_callback(panel.urls.map { $0.path })
+                }
+                withAutoGIL { callback.decRef() }
+            }
+        } else {
+            // single selection: the callback receives the path as a string
+            nonisolated(unsafe) let py_callback = #PyCallable_V<String?>(callback)
+            DispatchQueue.main.async {
+                if panel.runModal() == .OK {
+                    py_callback(panel.url?.path)
+                }
+                withAutoGIL { callback.decRef() }
             }
         }
     }

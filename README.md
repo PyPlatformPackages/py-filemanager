@@ -41,8 +41,9 @@ panel = PySavePanel(
 panel.show(on_save)
 ```
 
-`pick_file(allowed_types, multiple, callback)` calls `callback` only when a file was
-chosen, and passes one path even when `multiple` is true.
+`pick_file(allowed_types, multiple, callback)` calls `callback` only when something was
+chosen. With `multiple` false it passes the path as a `str`; with `multiple` true it
+passes a `list[str]` with every selected path.
 
 The four `PySavePanel` arguments are also properties that can be read and set before
 `show(callback)`.
