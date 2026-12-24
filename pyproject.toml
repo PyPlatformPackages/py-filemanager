@@ -1,7 +1,7 @@
 [project]
 name = "py-filemanager"
 version = "0.1.0"
-description = "macOS open and save panels (NSOpenPanel, NSSavePanel) for Python, built with PySwiftKit"
+description = "macOS and iOS open and save panels (NSOpenPanel, NSSavePanel, UIDocumentPickerViewController) for Python, built with PySwiftKit"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
