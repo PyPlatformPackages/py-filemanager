@@ -45,7 +45,7 @@ extension Target {
         return .target(
             name: name,
             dependencies: psk_deps + dependencies,
-            swiftSettings: [.swiftLanguageMode(.v6)]
+            swiftSettings: [.swiftLanguageMode(.v6), .defaultIsolation(MainActor.self)]
         )
     }
 }

@@ -19,3 +19,5 @@ wheels/
 
 # Local wheels for the build (pyswiftkit-builder)
 wheelhouse/
+.DS_Store
+uv.lock
